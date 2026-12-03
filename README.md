@@ -2,6 +2,15 @@
 
 SIDEQUEST ist eine mobile-first Social-App für spontane Sidequests. Das MVP verwendet Vanilla JavaScript, PHP 8.3+, REST, PDO und MySQL 8.
 
+## Lokal starten
+```bash
+cp .env.example .env
+php database/migrate.php
+php -S 127.0.0.1:8080 -t . index.php
+```
+
+Öffne danach `http://127.0.0.1:8080`. Das Projektverzeichnis kann mit Apache als DocumentRoot gehostet werden; `.htaccess` leitet App-Routen und Assets an den Front Controller weiter und sperrt interne Konfigurationsdateien. Bei Nginx muss dieselbe Weiterleitung in der Server-Konfiguration eingerichtet werden.
+
 ## Sicherheit
 - Argon2id-Password-Hashing
 - HTTP-only, SameSite Sessions
