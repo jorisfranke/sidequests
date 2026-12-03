@@ -1,6 +1,6 @@
 # SIDEQUEST
 
-SIDEQUEST ist eine mobile-first Social-App für spontane Treffen. Das MVP verwendet Vanilla JavaScript, PHP 8.3+, REST, PDO und MySQL 8.
+SIDEQUEST ist eine mobile-first Social-App für spontane Sidequests. Das MVP verwendet Vanilla JavaScript, PHP 8.3+, REST, PDO und MySQL 8.
 
 ## Installation
 ```bash
