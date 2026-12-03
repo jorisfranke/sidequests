@@ -18,17 +18,42 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $path = rtrim($path, '/') ?: '/';
 
 if (!str_starts_with($path, '/api/')) {
-    $asset = __DIR__ . $path;
-    if ($path !== '/' && is_file($asset)) {
+    $asset = realpath(__DIR__ . $path);
+    $isRootStatic = in_array($path, ['/manifest.webmanifest', '/sw.js'], true);
+    if ($asset === false && $isRootStatic) {
+        $asset = realpath(dirname(__DIR__) . $path);
+    }
+    $insidePublic = $asset !== false && str_starts_with($asset, __DIR__ . DIRECTORY_SEPARATOR);
+    $insideAllowedStatic = $asset !== false && $isRootStatic && $asset === realpath(dirname(__DIR__) . $path);
+    if ($path !== '/' && $asset !== false && ($insidePublic || $insideAllowedStatic)
+        && is_file($asset) && strtolower(pathinfo($asset, PATHINFO_EXTENSION)) !== 'php') {
         $extension = strtolower(pathinfo($asset, PATHINFO_EXTENSION));
-        $types = ['css'=>'text/css','js'=>'application/javascript','svg'=>'image/svg+xml','png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','webmanifest'=>'application/manifest+json','json'=>'application/json'];
+        $types = [
+            'css'=>'text/css; charset=utf-8',
+            'js'=>'application/javascript; charset=utf-8',
+            'svg'=>'image/svg+xml',
+            'png'=>'image/png',
+            'jpg'=>'image/jpeg',
+            'jpeg'=>'image/jpeg',
+            'webmanifest'=>'application/manifest+json',
+            'json'=>'application/json',
+            'woff2'=>'font/woff2',
+            'wasm'=>'application/wasm',
+        ];
         header('Content-Type: ' . ($types[$extension] ?? 'application/octet-stream'));
         readfile($asset);
         exit;
     }
-    $file = __DIR__ . '/index.html';
-    if (is_file($file)) { readfile($file); exit; }
-    Http::json(['error' => 'Not found'], 404);
+    $file = __DIR__ . '/build/index.html';
+    if (is_file($file)) {
+        header('Content-Type: text/html; charset=utf-8');
+        readfile($file);
+        exit;
+    }
+    http_response_code(503);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "SIDEQUEST frontend is not built. Run npm install and npm run build.";
+    exit;
 }
 
 Http::csrf();

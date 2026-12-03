@@ -1,9 +1,11 @@
 Options -Indexes
+DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    RewriteRule ^(?:\.|app(?:/|$)|config(?:/|$)|database(?:/|$)|storage(?:/|$)|readthisfirst\.md$) - [F,L,NC]
+    RewriteRule ^(?:\.|app(?:/|$)|config(?:/|$)|database(?:/|$)|storage(?:/|$)|src(?:/|$)|node_modules(?:/|$)|public(?:/|$)|readthisfirst\.md$|(?:package|tsconfig|vite\.config).*) - [F,L,NC]
+    RewriteRule ^(?:$|index\.html$) index.php [QSA,L]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

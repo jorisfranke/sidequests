@@ -72,3 +72,15 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .quest-actions button{min-height:42px;border-radius:11px;font-weight:750}
 .text-button{min-height:40px;padding:8px 10px;border-radius:10px;color:#ff9da5;font-weight:800}
 .text-button:hover{background:#ff8a9312}
+.modal-backdrop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:#08070ccc;backdrop-filter:blur(8px)}
+.modal-content{max-height:calc(100dvh - 24px);overflow:auto}
+.modal-content form{padding:0}
+.modal-content h3{margin:18px 0 10px}
+.modal-content .friend-directory{max-height:42dvh}
+.modal-content .admin-settings{padding:12px;margin:12px 0}
+.maplibre-container{position:absolute;inset:0;overflow:hidden}
+.map:before,.map:after{display:none}
+.maplibre-container .map-pin{width:44px;height:44px;border:3px solid var(--lime);border-radius:50%;background:var(--primary);color:white;display:grid;place-items:center;box-shadow:0 6px 20px #0008;font-weight:900}
+.maplibre-container .quest-map-pin{border-color:var(--primary);background:var(--lime);color:#18220a}
+.map-toolbar,.map-status{z-index:5}
+.admin-dialog .friends-modal{width:min(720px,calc(100% - 24px))}
